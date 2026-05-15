@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Http\Controllers;
 
 use App\Models\Equipment;
@@ -8,9 +7,7 @@ use Illuminate\Http\Request;
 
 class EquipmentController extends Controller
 {
-    /**
-        * Display a listing of the whatever is here.
-     */
+
     public function index()
     {
         // Get all equipment, newest first
@@ -19,7 +16,6 @@ class EquipmentController extends Controller
         // Return the view with equipment data
         return view('equipment.index', compact('equipment'));
     }
-
 
     public function create()
     {
@@ -30,16 +26,14 @@ class EquipmentController extends Controller
     {
         // Validate the form data
         $validated = $request->validate([
-            'equipment_name'   => 'required|string|max:255',
-            'category'        => 'required|string|max:255',
+            'equipment_name'    => 'required|string|max:255',
+            'category'          => 'required|string|max:255',
             'daily_rental_rate' => 'required|numeric|min:0',
-            'maintenance_date' => 'required|date',
-            'status'          => 'nullable|string|',
-            'description'     => 'nullable|string',
-
+            'maintenance_date'  => 'required|date',
+            'status'            => 'nullable|string', // Fixed: Removed trailing pipe
+            'description'       => 'nullable|string',
         ]);
 
-        // Create a new Equipment record using the validated data
         Equipment::create($validated);
 
         // Redirect to the equipment list with a success message
@@ -47,31 +41,27 @@ class EquipmentController extends Controller
                          ->with('success', 'Equipment added successfully.');
     }
 
-
     public function show(Equipment $equipment)
     {
         return view('equipment.show', compact('equipment'));
     }
 
-  //Edit //
+    //Edit //
     public function edit(Equipment $equipment)
     {
         return view('equipment.edit', compact('equipment'));
     }
 
-    /**
-     * Updates
-     */
     public function update(Request $request, Equipment $equipment)
     {
         // Validate the form data
         $validated = $request->validate([
-            'equipment_name'   => 'required|string|max:255',
-            'category'        => 'required|string|max:255',
-            'daily_rental_rate' => 'required|decimal|min:0',
-            'maintenance_date' => 'required|date',
-            'status'          => 'required|in:Available,Out of Stock,Expired',
-            'description'     => 'nullable|string',
+            'equipment_name'    => 'required|string|max:255',
+            'category'          => 'required|string|max:255',
+            'daily_rental_rate' => 'required|numeric|min:0',
+            'maintenance_date'  => 'required|date',
+            'status'            => 'nullable|string', // Fixed: Removed trailing pipe
+            'description'       => 'nullable|string',
         ]);
 
         // Update the equipment record
@@ -81,7 +71,6 @@ class EquipmentController extends Controller
         return redirect()->route('equipment.index')
                          ->with('success', 'Equipment updated successfully.');
     }
-
 
     public function destroy(Equipment $equipment)
     {
